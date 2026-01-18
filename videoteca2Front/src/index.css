@@ -1,0 +1,88 @@
+/* --- CONFIGURACIÓN GLOBAL --- */
+body {
+    background-color: #0f0f0f;
+    color: #ffffff;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Scrollbar personalizada estilo Dark */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #1a1a1a; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #444; }
+
+/* --- ANIMACIONES --- */
+.transition-all { transition: all 0.3s ease-in-out; }
+.duration-500 { transition-duration: 500ms; }
+
+/* --- MOVIE CARDS (ESTILO STREAMING) --- */
+.movie-card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px !important;
+}
+
+.movie-card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6) !important;
+}
+
+.ratio-2x3 { --bs-aspect-ratio: 150%; }
+
+.hover-overlay {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+}
+
+.movie-card-hover:hover .hover-overlay {
+    opacity: 1 !important;
+}
+
+.bg-gradient-dark {
+    background: linear-gradient(to bottom, #1e1e1e, #0f0f0f);
+}
+
+/* --- EXPLORADOR Y TABLAS --- */
+.table-dark {
+    --bs-table-bg: #161616;
+    --bs-table-hover-bg: #222222;
+}
+
+.table { border-radius: 10px; overflow: hidden; }
+
+/* --- MODALES --- */
+.modal-content {
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(5px);
+}
+
+/* --- REPRODUCTOR DE AUDIO FLOTANTE --- */
+.audio-float-bar {
+    backdrop-filter: blur(15px);
+    background-color: rgba(15, 15, 15, 0.9) !important;
+    border-top: 1px solid #0d6efd;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
+    z-index: 1060;
+}
+
+.custom-audio-player::-webkit-media-controls-enclosure {
+    background-color: transparent;
+}
+
+.custom-audio-player::-webkit-media-controls-panel {
+    filter: invert(100%) hue-rotate(180deg) brightness(1.8);
+}
+
+/* --- TOASTS CUSTOM --- */
+.go2072408551 { /* Clase interna de react-hot-toast */
+    background: #222 !important;
+    color: #fff !important;
+    border: 1px solid #444 !important;
+}
