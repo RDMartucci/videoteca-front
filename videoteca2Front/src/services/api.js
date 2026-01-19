@@ -49,6 +49,8 @@ export const movieService = {
     },
 
     fixMatch: async (fileName, posterUrl) => {
+        console.log("🔧 Arreglando coincidencia para:", fileName, "con póster:", posterUrl);
+        
         const res = await api.post('/fix-match', { fileName, posterUrl });
         return res.data;
     }

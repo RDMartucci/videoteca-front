@@ -86,3 +86,69 @@ body {
     color: #fff !important;
     border: 1px solid #444 !important;
 }
+
+/* Estilos para el Tooltip de Estado */
+.group-status:hover .status-tooltip {
+  display: block !important;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.hover-bg-black:hover {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.x-small {
+  font-size: 0.75rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- ESTADOS DEL NAVBAR Y TOOLTIP --- */
+.group-status {
+    z-index: 1050;
+}
+
+.status-tooltip {
+    display: none;
+    pointer-events: auto;
+    animation: fadeIn 0.2s ease-out;
+}
+
+/* El tooltip se muestra si el mouse está sobre el grupo O sobre el tooltip mismo */
+.group-status:hover .status-tooltip,
+.status-tooltip:hover {
+    display: block !important;
+}
+
+.hover-bg-black:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.x-small {
+    font-size: 0.75rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+.cursor-help {
+    cursor: help;
+}
+
+.border-dashed {
+    border-style: dashed !important;
+}
