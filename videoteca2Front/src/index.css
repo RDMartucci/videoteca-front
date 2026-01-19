@@ -163,3 +163,29 @@ body {
     background: #121212 !important; /* Un negro más profundo */
     box-shadow: 0 10px 25px rgba(0,0,0,0.5) !important;
 }
+
+.btn-outline-secondary {
+    color: #adb5bd;
+    background-color: transparent;
+}
+
+.btn-outline-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border-color: #6c757d;
+}
+
+/* Para que el tooltip no se cierre mientras pasas de un botón a otro */
+.status-tooltip {
+    padding-bottom: 10px !important;
+}
+
+.btn-white {
+    background-color: white;
+    color: black;
+    border: none;
+}
+.btn-white:hover {
+    background-color: rgba(255, 255, 255, 0.75);
+    color: black;
+}
