@@ -10,11 +10,11 @@ function App() {
   const [filteredMovies, setFilteredMovies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
-  const [status, setStatus] = useState({ 
-    status: 'EMPTY', 
-    drives_online: 0, 
-    total_drives: 0, 
-    details: [] 
+  const [status, setStatus] = useState({
+    status: 'EMPTY',
+    drives_online: 0,
+    total_drives: 0,
+    details: []
   });
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -93,15 +93,14 @@ function App() {
           </div>
 
           <div className="d-flex align-items-center gap-3">
-            
+
             {/* --- INDICADOR DE ESTADO CON TOOLTIP --- */}
             <div className="position-relative group-status">
               <div
-                className={`d-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-opacity-10 border ${
-                  status.status === 'OK' ? 'bg-success border-success text-success' :
-                  status.status === 'EMPTY' ? 'bg-secondary border-secondary text-muted' :
-                  'bg-warning border-warning text-warning'
-                }`}
+                className={`d-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-opacity-10 border ${status.status === 'OK' ? 'bg-success border-success text-success' :
+                    status.status === 'EMPTY' ? 'bg-secondary border-secondary text-muted' :
+                      'bg-warning border-warning text-warning'
+                  }`}
                 style={{ cursor: 'pointer' }}
               >
                 <Monitor size={16} />
@@ -112,6 +111,53 @@ function App() {
 
               {/* TOOLTIP DESPLEGABLE AL HOVER */}
               {status.details && status.details.length > 0 && (
+                <div className="status-tooltip position-absolute end-0 mt-2 p-2 bg-dark border border-secondary rounded shadow-lg">
+                  <h6 className="x-small text-uppercase fw-bold text-muted px-2 mb-2 d-flex justify-content-between">
+                    Estado de Rutas
+                    {loading && <RefreshCw size={12} className="animate-spin" />}
+                  </h6>
+                  <div className="d-flex flex-column gap-1 mb-2 overflow-auto" style={{ maxHeight: '250px' }}>
+                    {status.details.map((detail, idx) => {
+                      // Extraemos el disco (ej: "C:" o "D:")
+                      const driveLetter = detail.path.match(/^[a-zA-Z]:/);
+                      const diskLabel = driveLetter ? driveLetter[0] : '/';
+                      const folderName = detail.path.split(/[\\/]/).pop() || detail.path;
+
+                      return (
+                        <div key={idx} className="d-flex align-items-center justify-content-between gap-3 px-2 py-2 rounded hover-bg-black border-bottom border-secondary border-opacity-10">
+                          <div className="d-flex align-items-center gap-2 overflow-hidden">
+                            {/* Etiqueta del Disco */}
+                            <span className="badge bg-secondary bg-opacity-50 text-info font-monospace" style={{ fontSize: '0.6rem' }}>
+                              {diskLabel}
+                            </span>
+                            {/* Nombre de la Carpeta */}
+                            <span className="x-small text-truncate text-white" title={detail.path} style={{ maxWidth: '140px' }}>
+                              {folderName}
+                            </span>
+                          </div>
+
+                          {/* Estado Online/Offline */}
+                          <span className={`badge rounded-pill ${detail.online ? 'bg-success' : 'bg-danger'} bg-opacity-25 ${detail.online ? 'text-success' : 'text-danger'}`} style={{ fontSize: '0.6rem' }}>
+                            {detail.online ? '● Online' : '○ Offline'}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="border-top border-secondary pt-2">
+                    <button
+                      className="btn btn-sm btn-primary w-100 d-flex align-items-center justify-content-center gap-2"
+                      onClick={(e) => { e.stopPropagation(); fetchData(); }}
+                      disabled={loading}
+                    >
+                      <RefreshCw size={12} className={loading ? 'animate-spin' : ''} />
+                      <span style={{ fontSize: '0.7rem' }}>Sincronizar Bibliotecas</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* {status.details && status.details.length > 0 && (
                 <div className="status-tooltip position-absolute end-0 mt-2 p-2 bg-dark border border-secondary rounded shadow-lg">
                   <h6 className="x-small text-uppercase fw-bold text-muted px-2 mb-2 d-flex justify-content-between">
                     Estado de Rutas
@@ -140,7 +186,7 @@ function App() {
                     </button>
                   </div>
                 </div>
-              )}
+              )} */}
             </div>
 
             {/* BOTÓN CONFIGURACIÓN */}

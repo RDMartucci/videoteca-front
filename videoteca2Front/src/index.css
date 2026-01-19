@@ -152,3 +152,14 @@ body {
 .border-dashed {
     border-style: dashed !important;
 }
+
+.font-monospace {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace !important;
+}
+
+/* Mejora la visibilidad del tooltip */
+.status-tooltip {
+    min-width: 300px; /* Un poco más ancho para acomodar el disco */
+    background: #121212 !important; /* Un negro más profundo */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5) !important;
+}
