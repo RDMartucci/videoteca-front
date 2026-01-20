@@ -47,7 +47,29 @@ export const movieService = {
     fixMatch: async (fileName, posterUrl) => {
         const res = await api.post('/fix-match', { fileName, posterUrl });
         return res.data;
+    },
+
+    // Obtener la configuración actual (rutas)
+  getSettings: async () => {
+    try {
+      const res = await api.get('/settings');
+      return res.data;
+    } catch (error) {
+      console.error("Error al obtener settings:", error);
+      return { paths: [] }; // Fallback para evitar errores en el modal
     }
+  },
+
+  // Guardar las nuevas rutas
+  saveSettings: async (paths) => {
+    try {
+      const res = await api.post('/settings', { paths });
+      return res.data;
+    } catch (error) {
+      console.error("Error al guardar settings:", error);
+      throw error;
+    }
+  },
 };
 
 export default movieService;

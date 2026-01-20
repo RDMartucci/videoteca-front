@@ -18,6 +18,22 @@
   filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
+/* Animación suave para cuando aparece el mensaje */
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mejora la legibilidad de la fuente pequeña */
+.x-small {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
 @keyframes logo-spin {
   from {
     transform: rotate(0deg);
@@ -39,4 +55,24 @@
 
 .read-the-docs {
   color: #888;
+}
+
+/* Animación de rotación para el spinner */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* El fondo gris suave para el contenedor vacío */
+.bg-white.bg-opacity-5 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Clase para el texto en gris claro */
+.text-white-50 {
+  color: rgba(255, 255, 255, 0.5) !important;
 }

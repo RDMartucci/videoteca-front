@@ -189,3 +189,88 @@ body {
     background-color: rgba(255, 255, 255, 0.75);
     color: black;
 }
+/* Reemplazo moderno para text-muted */
+.text-secondary-modern {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.x-small {
+    font-size: 0.75rem !important;
+}
+
+/* Espaciado de letras para etiquetas (Estilo Netflix) */
+.tracking-wider {
+    letter-spacing: 0.05em;
+}
+
+/* Efecto para que el texto de la sinopsis no sea blanco puro (menos fatiga visual) */
+.text-synopsis {
+    color: #d2d2d2;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/**************************************************************************/
+/* SISTEMA DE DISEÑO MODERNO */
+
+/* 1. Reemplazo para text-muted */
+.text-white-50 { color: rgba(255, 255, 255, 0.5) !important; }
+.text-white-75 { color: rgba(255, 255, 255, 0.75) !important; }
+
+/* 2. Tipografía */
+.x-small { font-size: 0.7rem !important; }
+.tracking-wider { letter-spacing: 0.08em !important; }
+
+/* 3. Colores de Hover Personalizados */
+.hover-bg-white-5:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    transition: background 0.2s ease;
+}
+
+/* 4. Scrollbar Estilo Dark (para el tooltip) */
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* 5. Utilidades de Botón */
+.btn-dark {
+    background-color: #1a1a1a;
+    transition: all 0.2s ease;
+}
+.btn-dark:hover {
+    background-color: #252525;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+}
+/*************************************************************************************/
+/* Quitar el resplandor azul de Bootstrap en los inputs */
+.focus-none:focus {
+    box-shadow: none;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Estilo para los Badges en el listado */
+.font-monospace {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+/* Efecto de elevación suave para el modal */
+.shadow-2xl {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Botón Close de Bootstrap adaptado */
+.btn-close-white {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+/***********************************************************************************/
