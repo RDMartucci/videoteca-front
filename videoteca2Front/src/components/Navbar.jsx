@@ -14,6 +14,7 @@ const Navbar = () => {
             const { data } = await getHealth();
             setHealth(data);
         } catch (err) {
+            console.error(err);
             setHealth({ status: 'OFFLINE', drives_online: 0, total_drives: 0 });
         }
     };

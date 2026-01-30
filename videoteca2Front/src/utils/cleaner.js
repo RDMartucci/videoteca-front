@@ -1,3 +1,4 @@
+// videoteca2Front/src/utils/cleaner.js
 //Limpia el nombre de un archivo de video eliminando extensiones, calidad y otros 
 // elementos innecesarios.
 

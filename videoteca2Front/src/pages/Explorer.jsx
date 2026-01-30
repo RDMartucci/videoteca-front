@@ -150,6 +150,7 @@ const Explorer = () => {
             setItems(data.content);
             setCurrentPath(data.currentPath);
         } catch (err) {
+            console.error(err);
             toast.error("No se pudo acceder a la carpeta");
         } finally {
             setLoading(false);
@@ -187,6 +188,7 @@ const Explorer = () => {
             setModalType(null);
             loadFolder(currentPath);
         } catch (err) {
+            console.error(err);
             toast.error("Error al eliminar el archivo");
         }
     };
@@ -200,6 +202,7 @@ const Explorer = () => {
             setNewName('');
             loadFolder(currentPath);
         } catch (err) {
+            console.error(err);
             toast.error("Error al renombrar");
         }
     };

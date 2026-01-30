@@ -24,6 +24,8 @@ export default defineConfig([
     },
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // Este proyecto usa setState en efectos para cargar datos; esta regla es demasiado estricta aquí.
+      'react-hooks/set-state-in-effect': 'off',
     },
   },
 ])

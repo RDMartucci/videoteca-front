@@ -64,6 +64,7 @@ const Home = () => {
             setResults(data.results);
             if (data.results.length === 0) toast("No se encontraron resultados", { icon: '🔍' });
         } catch (err) {
+            console.error(err);
             toast.error("Error al conectar con el servidor");
         } finally {
             setIsSearching(false);

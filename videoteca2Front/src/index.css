@@ -1,138 +1,44 @@
-/* --- CONFIGURACIÓN GLOBAL --- */
+/* videoteca2Front/src/index.css */
+/* Este archivo ahora contiene toda la "identidad visual" de tu app.*/
+
+/* --- 1. CONFIGURACIÓN GLOBAL Y RESET --- */
+:root {
+    --primary-color: #0d6efd;
+    --bg-dark: #0f0f0f;
+    --bg-card: #161616;
+}
+
 body {
-    background-color: #0f0f0f;
+    background-color: var(--bg-dark);
     color: #ffffff;
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
+    margin: 0;
 }
 
-/* Scrollbar personalizada estilo Dark */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #1a1a1a; }
-::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #444; }
-
-/* --- ANIMACIONES --- */
-.transition-all { transition: all 0.3s ease-in-out; }
-.duration-500 { transition-duration: 500ms; }
-
-/* --- MOVIE CARDS (ESTILO STREAMING) --- */
-.movie-card-hover {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border-radius: 12px !important;
+/* Scrollbar Global Estilo Dark */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { 
+    background: rgba(255, 255, 255, 0.1); 
+    border-radius: 10px; 
 }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
 
-.movie-card-hover:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6) !important;
-}
+/* --- 2. UTILIDADES DE TEXTO Y TIPOGRAFÍA --- */
+.x-small { font-size: 0.75rem !important; }
+.text-white-50 { color: rgba(255, 255, 255, 0.5) !important; }
+.text-white-75 { color: rgba(255, 255, 255, 0.75) !important; }
+.tracking-wider { letter-spacing: 0.08em !important; }
+.font-monospace { font-family: 'SFMono-Regular', Consolas, monospace !important; }
 
-.ratio-2x3 { --bs-aspect-ratio: 150%; }
-
-.hover-overlay {
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(4px);
-    opacity: 0;
-}
-
-.movie-card-hover:hover .hover-overlay {
-    opacity: 1 !important;
-}
-
-.bg-gradient-dark {
-    background: linear-gradient(to bottom, #1e1e1e, #0f0f0f);
-}
-
-/* --- EXPLORADOR Y TABLAS --- */
-.table-dark {
-    --bs-table-bg: #161616;
-    --bs-table-hover-bg: #222222;
-}
-
-.table { border-radius: 10px; overflow: hidden; }
-
-/* --- MODALES --- */
-.modal-content {
-    border-radius: 15px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.modal-backdrop {
-    background-color: rgba(0, 0, 0, 0.85) !important;
-    backdrop-filter: blur(5px);
-}
-
-/* --- REPRODUCTOR DE AUDIO FLOTANTE --- */
-.audio-float-bar {
-    backdrop-filter: blur(15px);
-    background-color: rgba(15, 15, 15, 0.9) !important;
-    border-top: 1px solid #0d6efd;
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
-    z-index: 1060;
-}
-
-.custom-audio-player::-webkit-media-controls-enclosure {
-    background-color: transparent;
-}
-
-.custom-audio-player::-webkit-media-controls-panel {
-    filter: invert(100%) hue-rotate(180deg) brightness(1.8);
-}
-
-/* --- TOASTS CUSTOM --- */
-.go2072408551 { /* Clase interna de react-hot-toast */
-    background: #222 !important;
-    color: #fff !important;
-    border: 1px solid #444 !important;
-}
-
-/* Estilos para el Tooltip de Estado */
-.group-status:hover .status-tooltip {
-  display: block !important;
-  animation: fadeIn 0.2s ease-out;
-}
-
-.hover-bg-black:hover {
-  background-color: rgba(0, 0, 0, 0.4);
-}
-
-.x-small {
-  font-size: 0.75rem;
-}
+/* --- 3. ANIMACIONES --- */
+.animate-fadeIn { animation: fadeIn 0.3s ease-out; }
+.animate-spin { animation: spin 1s linear infinite; }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* --- ESTADOS DEL NAVBAR Y TOOLTIP --- */
-.group-status {
-    z-index: 1050;
-}
-
-.status-tooltip {
-    display: none;
-    pointer-events: auto;
-    animation: fadeIn 0.2s ease-out;
-}
-
-/* El tooltip se muestra si el mouse está sobre el grupo O sobre el tooltip mismo */
-.group-status:hover .status-tooltip,
-.status-tooltip:hover {
-    display: block !important;
-}
-
-.hover-bg-black:hover {
-    background-color: rgba(0, 0, 0, 0.5);
-}
-
-.x-small {
-    font-size: 0.75rem;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-5px); }
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
@@ -141,136 +47,155 @@ body {
     to { transform: rotate(360deg); }
 }
 
-.animate-spin {
-    animation: spin 1s linear infinite;
+/* --- 4. COMPONENTES: MOVIE CARDS --- */
+.movie-card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px !important;
+}
+.movie-card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6) !important;
+}
+.hover-overlay {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.movie-card-hover:hover .hover-overlay { opacity: 1 !important; }
+
+/* --- 5. COMPONENTES: EXPLORADOR DE ARCHIVOS --- */
+.hover-bg-white-5:hover { background-color: rgba(255, 255, 255, 0.05); }
+.hover-bg-white-10:hover { 
+    background-color: rgba(255, 255, 255, 0.1) !important; 
+    color: white !important;
 }
 
-.cursor-help {
-    cursor: help;
-}
-
-.border-dashed {
-    border-style: dashed !important;
-}
-
-.font-monospace {
-    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace !important;
-}
-
-/* Mejora la visibilidad del tooltip */
-.status-tooltip {
-    min-width: 300px; /* Un poco más ancho para acomodar el disco */
-    background: #121212 !important; /* Un negro más profundo */
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5) !important;
-}
-
-.btn-outline-secondary {
-    color: #adb5bd;
-    background-color: transparent;
-}
-
-.btn-outline-secondary:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: #fff;
-    border-color: #6c757d;
-}
-
-/* Para que el tooltip no se cierre mientras pasas de un botón a otro */
-.status-tooltip {
-    padding-bottom: 10px !important;
-}
-
-.btn-white {
-    background-color: white;
-    color: black;
-    border: none;
-}
-.btn-white:hover {
-    background-color: rgba(255, 255, 255, 0.75);
-    color: black;
-}
-/* Reemplazo moderno para text-muted */
-.text-secondary-modern {
-    color: rgba(255, 255, 255, 0.6) !important;
-}
-
-.x-small {
-    font-size: 0.75rem !important;
-}
-
-/* Espaciado de letras para etiquetas (Estilo Netflix) */
-.tracking-wider {
-    letter-spacing: 0.05em;
-}
-
-/* Efecto para que el texto de la sinopsis no sea blanco puro (menos fatiga visual) */
-.text-synopsis {
-    color: #d2d2d2;
-    line-height: 1.6;
-    font-weight: 400;
-}
-
-/**************************************************************************/
-/* SISTEMA DE DISEÑO MODERNO */
-
-/* 1. Reemplazo para text-muted */
-.text-white-50 { color: rgba(255, 255, 255, 0.5) !important; }
-.text-white-75 { color: rgba(255, 255, 255, 0.75) !important; }
-
-/* 2. Tipografía */
-.x-small { font-size: 0.7rem !important; }
-.tracking-wider { letter-spacing: 0.08em !important; }
-
-/* 3. Colores de Hover Personalizados */
-.hover-bg-white-5:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-    transition: background 0.2s ease;
-}
-
-/* 4. Scrollbar Estilo Dark (para el tooltip) */
-::-webkit-scrollbar {
-    width: 4px;
-}
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.2);
-}
-
-/* 5. Utilidades de Botón */
-.btn-dark {
-    background-color: #1a1a1a;
+.disk-card {
     transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.03);
+    cursor: pointer;
 }
-.btn-dark:hover {
-    background-color: #252525;
-    border-color: rgba(255, 255, 255, 0.5) !important;
+.disk-card:hover {
+    border-color: var(--primary-color) !important;
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.06);
 }
-/*************************************************************************************/
-/* Quitar el resplandor azul de Bootstrap en los inputs */
+
+.cursor-pointer { cursor: pointer; }
+.border-dashed { border-style: dashed !important; }
+
+/* --- 6. MODALES Y UI --- */
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(5px);
+}
+.modal-content {
+    background-color: #000 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
 .focus-none:focus {
     box-shadow: none;
     border-color: rgba(255, 255, 255, 0.2) !important;
     background-color: rgba(255, 255, 255, 0.08) !important;
 }
 
-/* Estilo para los Badges en el listado */
-.font-monospace {
-    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+/* --- EXPLORADOR: COLORES CORREGIDOS --- */
+.explorer-container {
+    background-color: #1a1a1a !important; /* Gris oscuro sólido */
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
-/* Efecto de elevación suave para el modal */
-.shadow-2xl {
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+.folder-list div {
+    color: #cccccc !important; /* Texto gris claro, no blanco puro */
 }
 
-/* Botón Close de Bootstrap adaptado */
-.btn-close-white {
-    filter: invert(1) grayscale(100%) brightness(200%);
+.folder-list div:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #ffffff !important;
 }
-/***********************************************************************************/
+
+/* El input del explorador */
+.explorer-container input {
+    background-color: #000000 !important;
+    color: #00cf00 !important; /* Estilo terminal verde para rutas */
+    border: 1px solid #333 !important;
+}
+
+/* --- TOOLTIP DE ESTADO --- */
+.group-status {
+    position: relative;
+    padding: 10px 0; /* Área de seguridad */
+}
+
+.status-tooltip {
+    display: none;
+    position: absolute;
+    top: 40px; 
+    right: 0;
+    min-width: 280px;
+    z-index: 1050;
+    background-color: #111 !important;
+}
+
+/* Puente invisible para que el hover no se pierda entre el botón y el tooltip */
+.status-tooltip::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+}
+
+.group-status:hover .status-tooltip {
+    display: block !important;
+}
+
+.cursor-pointer { cursor: pointer; }
+.max-vh-40 { max-height: 40vh; }
+.x-small { font-size: 0.75rem; }
+
+/* --- FORMATO DE CARDS --- */
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.5rem;
+    padding: 20px 0;
+}
+
+.movie-card-hover {
+    aspect-ratio: 2/3; /* Forza el formato vertical de cine */
+    position: relative;
+    overflow: hidden;
+    background-color: #1a1a1a;
+    border: none !important;
+}
+
+.movie-card-hover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Evita que la imagen se estire */
+}
+
+/* Forza colores oscuros en el explorador */
+.modal-content .list-group-item {
+    background-color: #1a1a1a !important;
+    color: #e0e0e0 !important;
+    border-color: rgba(255,255,255,0.05) !important;
+}
+
+.modal-content .list-group-item:hover {
+    background-color: #252525 !important;
+    color: #ffffff !important;
+}
+
+/* El input de ruta en el explorador */
+.form-control-dark {
+    background-color: #000 !important;
+    border: 1px solid #333 !important;
+    color: #00ff00 !important; /* Estilo Matrix/Terminal */
+    font-family: monospace;
+}
+
